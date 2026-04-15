@@ -1,0 +1,17 @@
+AWS SECURITY AND ACCESS CONTROL REVIEW
+
+A company is currently using an insecure AWS setup that exposes critical security risks. The environment includes use of the root account for daily operations, unrestricted SSH access from anywhere (0.0.0.0/0), shared login credentials among team members, and poorly controlled Amazon S3 storage without proper access restrictions.
+
+One of the most serious issues is the use of the AWS root account for daily tasks. The root account has full administrative privileges and should never be used for regular operations. If compromised, it can lead to complete loss of control over the AWS environment. The correct approach is to secure the root account with Multi-Factor Authentication (MFA) and use IAM users for everyday tasks with the principle of least privilege.
+
+Another major vulnerability is allowing SSH access from anywhere (0.0.0.0/0). This exposes EC2 instances to the entire internet, making them highly vulnerable to brute-force attacks. A secure configuration should restrict SSH access to specific trusted IP addresses only. In production environments, a bastion host or VPN should be used for secure administrative access.
+
+The company also stores data in Amazon S3 without proper access control. This creates a high risk of data leakage if buckets are accidentally made public. To fix this, S3 Block Public Access should always be enabled. Access should be controlled using IAM roles and bucket policies. Additionally, encryption at rest and in transit should be enabled to protect sensitive data.
+
+Another issue is the use of a shared login across all employees. This makes auditing impossible because actions cannot be traced to individuals. The correct solution is to create individual IAM users for each employee and enforce Multi-Factor Authentication (MFA) for all accounts.
+
+Security Groups and Network ACLs should also be properly configured. Security Groups should only allow required traffic such as HTTP (80), HTTPS (443), and restricted SSH access. Network ACLs should provide an additional subnet-level layer of security.
+
+A secure architecture redesign includes the following improvements: IAM users and roles replace shared accounts, root account is locked and protected with MFA, SSH access is restricted to trusted IP addresses, EC2 instances are placed inside a VPC with private subnets, and S3 buckets are fully private and accessed only through IAM roles.
+
+In conclusion, the current AWS setup has serious security flaws that could lead to unauthorized access and data breaches. By implementing IAM best practices, restricting network access, securing S3 storage, and enforcing strong authentication methods, the company can significantly improve its cloud security posture.

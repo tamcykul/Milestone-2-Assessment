@@ -1,0 +1,10 @@
+TERRAFORM ANSWERS
+
+1. What is Terraform state?
+Terraform state is a file that keeps track of the infrastructure resources created by Terraform.
+
+2. Why is local state risky?
+Local state is risky because it is not shared, can be lost, and causes conflicts in team environments.
+
+3. What is a remote backend?
+A remote backend stores Terraform state in a shared secure location like AWS S3 for collaboration and safety.

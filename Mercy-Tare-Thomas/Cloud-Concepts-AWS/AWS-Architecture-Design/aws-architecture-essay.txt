@@ -1,0 +1,25 @@
+A startup that wants to host a web application for customers in two different countries requires a secure, scalable, and highly available cloud architecture. AWS provides a strong foundation for building such systems using global infrastructure, managed services, and built-in security features.
+
+Cloud computing offers several benefits including scalability, cost efficiency, and high availability. Instead of investing in physical servers, the startup can scale resources up or down depending on traffic demand. This ensures they only pay for what they use while maintaining performance during peak usage.
+
+AWS uses Regions and Availability Zones (AZs) to improve reliability. A Region is a geographical location such as Europe (Frankfurt) or Middle East (Bahrain), while Availability Zones are isolated data centers within a region. By deploying the application across at least two AZs, the startup ensures fault tolerance. If one AZ fails, the application continues running in the other.
+
+For compute services, Amazon EC2 is used to host the web application. EC2 instances can be configured behind a load balancer to distribute traffic evenly between servers in different Availability Zones. This improves performance and ensures high availability.
+
+For storage, Amazon S3 is used to store static assets such as images, videos, backups, and logs. S3 is highly durable and scalable, making it ideal for storing data that does not require frequent changes.
+
+Security is a critical part of the architecture. AWS IAM (Identity and Access Management) is used to control user access. IAM users are assigned to individuals, while IAM roles are assigned to services and applications. Roles are more secure because they provide temporary credentials instead of long-term access keys.
+
+Security Groups act as virtual firewalls for EC2 instances. They control inbound and outbound traffic. For example, SSH access should only be allowed from trusted IP addresses rather than from anywhere (0.0.0.0/0), which is unsafe.
+
+SSH key-based authentication should be used instead of passwords. Private keys must be stored securely and never shared publicly. This reduces the risk of unauthorized access to EC2 instances.
+
+To make the system scalable and secure, the architecture should include:
+
+Users accessing the application via the internet
+A load balancer distributing traffic
+EC2 instances deployed in at least two Availability Zones
+An S3 bucket for storage and backups
+IAM roles and Security Groups controlling access
+
+In conclusion, AWS provides all the necessary tools to build a secure, scalable, and highly available web application. By properly using EC2, S3, IAM, and multi-AZ deployment, the startup can ensure reliability for users in multiple countries while maintaining strong security practices.
